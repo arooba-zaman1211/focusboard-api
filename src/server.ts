@@ -1,12 +1,7 @@
-import express from 'express';
+import app from "./app.js";
 
-const server = express();
+const PORT: number  = 3000;
 
-server.get('/healthcheck', (req, res) => {
-  console.log('Healthy');
-  res.status(200).send('Healthy'); 
-});
-
-server.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000');
-});
+app.listen(PORT , () : void=>{
+    console.log(`Server is running on Port ${PORT} `)
+})

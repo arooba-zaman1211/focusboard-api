@@ -16,12 +16,14 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "dependencies": {
     "codemon": "^0.1.31-development",
+    "cors": "^2.8.6",
     "express": "^5.3.0"
   }
 }

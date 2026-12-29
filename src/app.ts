@@ -1,26 +1,18 @@
 import express from 'express';
 // Imports a TS type used for type checking 
 import type{Express, Request, Response} from 'express'
-import {pets} from './data/pets.js';
-import type{Pet} from './data/pets.js'
+import { petRouter } from './modules/pets/task.router.js';
 import cors from 'cors'
-import notFound from './middleware/not-found-middleware.js'
+import {notFound} from './middleware/not-found-middleware.js'
 
 // Express tells TypeScript that app should be an Express application.
+/////////////////// Here we created the server ///////////////////
 const app:Express = express();
+// add new path : http://localhost:3000/pets/?species=dog&adopted=false&minAge=1&maxAge=5
+app.use('/pets', petRouter)
+////////////////// .use to attach middleware to application ///////////
 app.use(cors())
 
-// Request and Response used to make TS know what we expect
-//  here to use req and res
-app.get('/healthcheck', (req:Request, res:Response<Pet[]>): void => {
-  res.json(pets)
-});
-
-app.get('/:id', (req: Request, res: Response<{ }>):void=>{
-    const id = Number(req.params.id)
-    const result = pets[id];
-    res.json(result)
-})
-
+/////////////////// middleware for wrong paths //////////////////
 app.use(notFound)
 export default app;

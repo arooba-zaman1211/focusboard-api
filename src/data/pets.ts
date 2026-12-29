@@ -14,6 +14,7 @@ export type Pet = {
     },
     photo : string,
 
+    
 }
 
 export const pets: Pet[] = [

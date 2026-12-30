@@ -1,6 +1,6 @@
 import type{Request, Response} from 'express'
-import type { Pet } from '../../data/pets.js';
-import { pets } from '../../data/pets.js';
+import type { Pet } from '../../../data/pets/pets.js';
+import { pets } from '../../../data/pets/pets.js';
 
 /////////////////////// with :id param fetching or searching using id param ////////////////
 type ErrorResponse= {

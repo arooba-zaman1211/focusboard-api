@@ -82,7 +82,7 @@ export const updateTaskController = async(req: Request, res: Response):Promise<v
     }
     
     const id = req.params.id as string;
-    const task = await updateTask(id as string, req.body as Task);
+    const task = await updateTask(id, req.body as Task);
 
     if (!task) {
         res.status(404).json({ message: "Task not found" });
@@ -97,8 +97,13 @@ export const deleteTaskController = async(req: Request, res: Response):Promise<v
     const task = await deleteTask(id as string);
 
     if (!task) {
-        res.status(200).json({ message: "Task deleted successfully" });
+        res.status(404).json({ message: "Task not found" });
         return;
     }
+    
+    res.status(200).json({
+        message: "Task deleted successfully",
+        task
+    });
     
 }
